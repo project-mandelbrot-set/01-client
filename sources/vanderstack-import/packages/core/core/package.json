@@ -1,0 +1,37 @@
+{
+    "name": "@mset/core",
+    "version": "0.1.0",
+    "description": "Core contributor facade - stable extensibility points for MSET internals",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "license": "MIT",
+    "dependencies": {
+        "@mset/grants": "workspace:*",
+        "@mset/session": "workspace:*",
+        "@mset/executor": "workspace:*",
+        "@mset/types": "workspace:*",
+        "@mset/audit": "workspace:*",
+        "@mset/agent-errors": "workspace:*",
+        "@mset/pipeline": "workspace:*"
+    },
+    "devDependencies": {
+        "tsup": "^8.3.5",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

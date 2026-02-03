@@ -1,0 +1,9 @@
+packages:
+  - 'packages/core/*'
+  - 'packages/client/*'
+  - 'packages/contrib/*'
+  - 'packages/providers/*'
+  - 'packages/runbooks/*'
+  - 'packages/tooling/*'
+  - 'apps/*'
+  - 'examples'

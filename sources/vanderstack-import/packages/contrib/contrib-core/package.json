@@ -1,0 +1,46 @@
+{
+    "name": "@mset/contrib-core",
+    "version": "0.1.0",
+    "description": "Core extension primitives for system architects - session forking, extensions, topology, secrets",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts --clean",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "mset",
+        "contrib",
+        "core",
+        "extension",
+        "fork",
+        "session",
+        "topology"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "@mset/session": "workspace:*",
+        "@mset/executor": "workspace:*",
+        "@mset/grants": "workspace:*",
+        "@mset/secrets": "workspace:*",
+        "@mset/fork": "workspace:*",
+        "@mset/topology": "workspace:*",
+        "@mset/audit": "workspace:*"
+    },
+    "devDependencies": {
+        "tsup": "^8.3.5",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

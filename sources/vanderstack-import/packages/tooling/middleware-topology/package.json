@@ -1,0 +1,39 @@
+{
+    "name": "@mset/middleware-topology",
+    "version": "0.1.0",
+    "description": "Topology middleware - automatic jump host routing based on graph",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm,cjs --dts",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "middleware",
+        "topology",
+        "jump-host",
+        "routing"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "@mset/executor": "workspace:*",
+        "@mset/topology": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4",
+        "@mset/grants": "workspace:*",
+        "tsup": "^8.3.5"
+    }
+}

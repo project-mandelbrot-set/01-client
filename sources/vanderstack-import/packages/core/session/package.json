@@ -1,0 +1,60 @@
+{
+    "name": "@mset/session",
+    "version": "0.1.0",
+    "description": "Session abstraction - execution environment with grants and extensions",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./executor": {
+            "types": "./dist/ext/executor/index.d.ts",
+            "import": "./dist/ext/executor/index.js"
+        },
+        "./secrets": {
+            "types": "./dist/ext/secrets/index.d.ts",
+            "import": "./dist/ext/secrets/index.js"
+        },
+        "./topology": {
+            "types": "./dist/ext/topology/index.d.ts",
+            "import": "./dist/ext/topology/index.js"
+        },
+        "./helpers": {
+            "types": "./dist/helpers/index.d.ts",
+            "import": "./dist/helpers/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts src/ext/executor/index.ts src/ext/secrets/index.ts src/ext/topology/index.ts src/helpers/index.ts --format esm,cjs --dts --clean",
+        "test": "vitest run --passWithNoTests",
+        "test:watch": "vitest",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "session",
+        "execution",
+        "grants",
+        "infrastructure",
+        "extensions"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "@mset/grants": "workspace:*",
+        "@mset/agent-errors": "workspace:*",
+        "@mset/executor": "workspace:*",
+        "@mset/secrets": "workspace:*",
+        "@mset/topology": "workspace:*",
+        "@mset/types": "workspace:*"
+    },
+    "devDependencies": {
+        "tsup": "^8.3.5",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

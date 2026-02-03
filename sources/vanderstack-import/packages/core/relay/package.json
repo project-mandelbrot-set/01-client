@@ -1,0 +1,35 @@
+{
+    "name": "@mset/relay",
+    "version": "0.1.0",
+    "description": "Cross-host file transfer using SSH agent forwarding and ProxyJump",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "ssh",
+        "file-transfer",
+        "relay",
+        "proxyjump",
+        "agent-forwarding"
+    ],
+    "license": "MIT",
+    "devDependencies": {
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

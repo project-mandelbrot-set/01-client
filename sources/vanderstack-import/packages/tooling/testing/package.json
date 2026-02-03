@@ -1,0 +1,27 @@
+{
+    "name": "@mset/testing",
+    "version": "0.1.0",
+    "description": "Test utilities for MSET packages - session factories, mock helpers",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts",
+        "test": "vitest run --passWithNoTests"
+    },
+    "dependencies": {
+        "@mset/session": "workspace:*",
+        "@mset/grants": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^5.8.3",
+        "tsup": "^8.5.1",
+        "vitest": "^3.2.4"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "name": "@mset/client-phoenix",
+    "version": "0.0.1",
+    "description": "Project Phoenix: Type-safe fluent infrastructure client rebuilt from the ground up",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "keywords": [
+        "infrastructure",
+        "type-safe",
+        "fluent-api",
+        "orchestration"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@mset/grants": "workspace:*",
+        "@mset/session": "workspace:*",
+        "@mset/core": "workspace:*",
+        "@mset/executor": "workspace:*",
+        "@mset/topology": "workspace:*",
+        "@mset/pipeline": "workspace:*",
+        "@mset/secrets": "workspace:*",
+        "@mset/middleware-errors": "workspace:*",
+        "@mset/agent-errors": "workspace:*",
+        "@mset/audit": "workspace:*",
+        "@mset/service-core": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^5.3.0",
+        "vitest": "^1.2.0"
+    }
+}

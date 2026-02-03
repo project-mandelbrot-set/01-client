@@ -1,0 +1,17 @@
+{
+    "name": "@mset/client-phoenix-v2-examples",
+    "version": "0.0.1",
+    "description": "Examples and POC files demonstrating @mset/client-phoenix-v2",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@mset/client-phoenix-v2": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0"
+    }
+}

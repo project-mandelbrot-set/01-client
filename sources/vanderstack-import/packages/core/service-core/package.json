@@ -1,0 +1,38 @@
+{
+    "name": "@mset/service-core",
+    "version": "0.1.0",
+    "description": "Core utilities for building MSET services - execution, streaming, and session facades",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts --clean",
+        "test": "vitest run --passWithNoTests",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@mset/executor": "workspace:*",
+        "@mset/session": "workspace:*",
+        "@mset/secrets": "workspace:*",
+        "@mset/grants": "workspace:*",
+        "@mset/audit": "workspace:*"
+    },
+    "devDependencies": {
+        "tsup": "^8.3.5",
+        "typescript": "^5.7.2",
+        "vitest": "^2.1.8"
+    },
+    "keywords": [
+        "mset",
+        "service",
+        "core",
+        "utilities"
+    ],
+    "license": "ISC"
+}

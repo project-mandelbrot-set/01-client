@@ -1,0 +1,74 @@
+{
+    "name": "@mset/executor",
+    "version": "0.1.0",
+    "description": "Executor interface with all execution modes: trace, mock, dry-run, real, ssh",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./mock": {
+            "types": "./dist/mock/index.d.ts",
+            "import": "./dist/mock/index.js"
+        },
+        "./trace": {
+            "types": "./dist/trace/index.d.ts",
+            "import": "./dist/trace/index.js"
+        },
+        "./dryrun": {
+            "types": "./dist/dryrun/index.d.ts",
+            "import": "./dist/dryrun/index.js"
+        },
+        "./ssh": {
+            "types": "./dist/ssh/index.d.ts",
+            "import": "./dist/ssh/index.js"
+        },
+        "./real": {
+            "types": "./dist/real/index.d.ts",
+            "import": "./dist/real/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts src/mock/index.ts src/trace/index.ts src/dryrun/index.ts src/ssh/index.ts src/real/index.ts --format esm --dts --clean",
+        "test": "vitest run --passWithNoTests",
+        "test:watch": "vitest",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "executor",
+        "trace",
+        "mock",
+        "dryrun",
+        "real",
+        "ssh",
+        "infrastructure"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "@mset/agent-errors": "workspace:*",
+        "@mset/grants": "workspace:*",
+        "@mset/topology": "workspace:*",
+        "@mset/types": "workspace:*"
+    },
+    "peerDependencies": {
+        "@mset/telemetry": "workspace:*"
+    },
+    "peerDependenciesMeta": {
+        "@mset/telemetry": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@mset/secrets": "workspace:*",
+        "@mset/telemetry": "workspace:*",
+        "tsup": "^8.3.5",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "name": "@mset/types",
+    "version": "0.1.0",
+    "description": "Core type definitions for module augmentation - the 'socket' for extensible types",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "types",
+        "module-augmentation",
+        "infrastructure"
+    ],
+    "license": "MIT",
+    "devDependencies": {
+        "typescript": "^5.9.3"
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "name": "@mset/client-core",
+    "version": "0.1.0",
+    "description": "Minimal core client - only grants and session, no executors",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm --dts --clean",
+        "test": "vitest run --passWithNoTests",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "mset",
+        "client",
+        "core",
+        "minimal"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "@mset/grants": "workspace:*",
+        "@mset/session": "workspace:*",
+        "@mset/agent-errors": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3",
+        "tsup": "^8.3.5",
+        "vitest": "^3.2.4"
+    }
+}

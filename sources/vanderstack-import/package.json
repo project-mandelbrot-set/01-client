@@ -1,0 +1,53 @@
+{
+  "name": "project-mset-01-client",
+  "version": "0.1.0",
+  "description": "The Universal Infrastructure Client - From Anywhere to Anywhere",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo build",
+    "build:force": "turbo build --force",
+    "test": "turbo test",
+    "dev": "turbo build --filter='...[HEAD^1]'",
+    "lint": "eslint packages --ext .ts",
+    "clean": "turbo clean && rm -rf .turbo",
+    "prepare": "husky",
+    "mset:scaffold": "tsx scripts/scaffold.ts",
+    "clean:transcripts": "python3 docs/transcripts/scripts/clean_transcripts.py",
+    "build:session-index": "python3 docs/transcripts/scripts/build_session_index.py"
+  },
+  "keywords": [
+    "infrastructure",
+    "devops",
+    "automation",
+    "typescript",
+    "ssh",
+    "lxc",
+    "docker"
+  ],
+  "author": "MSET Team",
+  "license": "MIT",
+  "engines": {
+    "node": "20.10.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.26.2",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "@mset/session": "workspace:*",
+    "@mset/grants": "workspace:*",
+    "@types/node": "^25.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.2",
+    "husky": "^9.1.7",
+    "prettier": "^3.7.4",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "turbo": "^2.7.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}
